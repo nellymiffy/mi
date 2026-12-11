@@ -3,8 +3,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 set "CI=true"
 cd /d "%~dp0"
 set "PROJECT_DIR=%CD%"
-set "PAGES_URL=https://jimmy-508.github.io/jls-teacher-exam/"
-set "ACTIONS_URL=https://github.com/Jimmy-508/jls-teacher-exam/actions"
+set "PAGES_URL=https://nellymiffy.github.io/mi/"
+set "ACTIONS_URL=https://github.com/nellymiffy/mi/actions"
 
 call "scripts\init-env.bat"
 if errorlevel 2 goto no_pnpm

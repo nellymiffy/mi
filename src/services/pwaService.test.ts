@@ -17,7 +17,7 @@ describe('pwaService', () => {
     vi.unstubAllGlobals();
   });
   it('uses the GitHub Pages base path from Vite', () => {
-    expect(getPwaBasePath()).toBe('/jls-teacher-exam/');
+    expect(getPwaBasePath()).toBe('/mi/');
   });
 
   it('registers the service worker with prompt-based lifecycle callbacks', () => {

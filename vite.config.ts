@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { DEFAULT_QUESTION_BANK_VERSION } from './src/config/defaultQuestionBankInfo';
 
-const base = '/jls-teacher-exam/';
+const base = '/mi/';
 const appDescription = '\u004a\u0061\u0072\u0076\u0069\u0073 \u6559\u5e2b\u8cc7\u683c\u8003\u5b78\u7fd2\u7cfb\u7d71';
 
 export default defineConfig({

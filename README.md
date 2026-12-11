@@ -46,7 +46,7 @@ JLS 是免費、非官方、個人製作的學習工具，與教育部、教師�
 
 ## 5. 線上使用
 
-網址：[https://jimmy-508.github.io/jls-teacher-exam/](https://jimmy-508.github.io/jls-teacher-exam/)
+網址：[https://nellymiffy.github.io/mi/](https://nellymiffy.github.io/mi/)
 
 目前版本：JLS v4.2
 
