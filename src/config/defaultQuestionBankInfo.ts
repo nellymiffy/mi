@@ -1,1 +1,1 @@
-export const DEFAULT_QUESTION_BANK_VERSION = '2026.08.16.014442';
+export const DEFAULT_QUESTION_BANK_VERSION = 'official-rebuild-2026-12-11';

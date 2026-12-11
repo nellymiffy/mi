@@ -13,7 +13,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       includeAssets: [
-        'JLS_094_115_v5.0.zip',
+        'JLS_official_2026-12-11.zip',
         'icons/apple-touch-icon.png',
         'icons/favicon.png',
         'icons/pwa-192x192.png',
@@ -67,7 +67,7 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/_/, /\/[^/?]+\.[^/]+$/],
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.toString().endsWith('/JLS_094_115_v5.0.zip'),
+            urlPattern: ({ url }) => url.toString().endsWith('/JLS_official_2026-12-11.zip'),
             handler: 'StaleWhileRevalidate',
             options: {
               cacheName: `jls-default-question-bank-${DEFAULT_QUESTION_BANK_VERSION}`,

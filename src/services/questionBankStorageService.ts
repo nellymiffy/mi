@@ -17,7 +17,7 @@ import { parseAndValidateQuestionBankCsv, type ParsedQuestionBank } from './ques
 import { load, remove } from './storageService';
 import { JLS_IMPORTED_QUESTION_BANK_STORAGE_KEY } from './storageKeys';
 
-export const DEFAULT_QUESTION_BANK_FILE_NAME = 'JLS_094_115_v5.0.zip';
+export const DEFAULT_QUESTION_BANK_FILE_NAME = 'JLS_official_2026-12-11.zip';
 export const DEFAULT_QUESTION_BANK_PATH = `${import.meta.env.BASE_URL}${DEFAULT_QUESTION_BANK_FILE_NAME}`;
 
 export interface ImportedQuestionBank {
@@ -166,7 +166,7 @@ async function writeDefaultQuestionBank(): Promise<ActiveQuestionBank> {
   const response = await fetch(DEFAULT_QUESTION_BANK_PATH);
 
   if (!response.ok) {
-    throw new Error('內建題庫載入失敗，請確認 JLS_094_115_v5.0.zip 是否存在。');
+    throw new Error('內建題庫載入失敗，請確認 JLS_official_2026-12-11.zip 是否存在。');
   }
 
   const { csvText, parsedQuestionBank: parsed, imageAssets, imageWarnings = [] } = await readQuestionBankZipBlob(
@@ -179,7 +179,7 @@ async function writeDefaultQuestionBank(): Promise<ActiveQuestionBank> {
   }
 
   if (!parsed.validation.isValid) {
-    throw new Error('內建題庫驗證失敗，請確認 JLS_094_115_v5.0.zip 內的 CSV。');
+    throw new Error('內建題庫驗證失敗，請確認 JLS_official_2026-12-11.zip 內的 CSV。');
   }
 
   const metadata = buildMetadata({

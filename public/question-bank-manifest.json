@@ -1,0 +1,265 @@
+{
+  "version": "official-rebuild-2026-12-11",
+  "generatedAt": "2026-12-11T11:33:10+08:00",
+  "primarySource": "https://tqa.rcpet.edu.tw/TEA_Exam/TEA03.aspx",
+  "comparisonSource": "JLS_094_115_v5.0_0816.zip",
+  "sourceArchiveSha256": "899ec66123fd7c28072e0465556c07c9f43c5484887ee72dcffcb22fa4bac36d",
+  "files": {
+    "questions": "data/questions.csv",
+    "sourceIndex": "data/official-source-index.csv",
+    "assets": "data/assets/",
+    "qualityReport": "data/data-quality-report.md"
+  },
+  "rowCount": 3188,
+  "officialPdfRows": 1631,
+  "officialQuestionOnlyRows": 0,
+  "provisionalRows": 1557,
+  "yearCount": 22,
+  "years": [
+    "94",
+    "95",
+    "96",
+    "97",
+    "98",
+    "99",
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "108-1",
+    "108-2",
+    "109",
+    "110",
+    "111",
+    "112",
+    "113",
+    "114",
+    "115"
+  ],
+  "coverageByYear": {
+    "94": {
+      "total": 186,
+      "officialPdf": 0,
+      "provisional": 186
+    },
+    "95": {
+      "total": 156,
+      "officialPdf": 0,
+      "provisional": 156
+    },
+    "96": {
+      "total": 156,
+      "officialPdf": 0,
+      "provisional": 156
+    },
+    "97": {
+      "total": 156,
+      "officialPdf": 0,
+      "provisional": 156
+    },
+    "98": {
+      "total": 156,
+      "officialPdf": 0,
+      "provisional": 156
+    },
+    "99": {
+      "total": 151,
+      "officialPdf": 0,
+      "provisional": 151
+    },
+    "100": {
+      "total": 151,
+      "officialPdf": 0,
+      "provisional": 151
+    },
+    "101": {
+      "total": 151,
+      "officialPdf": 0,
+      "provisional": 151
+    },
+    "102": {
+      "total": 151,
+      "officialPdf": 0,
+      "provisional": 151
+    },
+    "103": {
+      "total": 143,
+      "officialPdf": 0,
+      "provisional": 143
+    },
+    "104": {
+      "total": 143,
+      "officialPdf": 143,
+      "provisional": 0
+    },
+    "105": {
+      "total": 143,
+      "officialPdf": 143,
+      "provisional": 0
+    },
+    "106": {
+      "total": 143,
+      "officialPdf": 143,
+      "provisional": 0
+    },
+    "108-1": {
+      "total": 143,
+      "officialPdf": 143,
+      "provisional": 0
+    },
+    "108-2": {
+      "total": 143,
+      "officialPdf": 143,
+      "provisional": 0
+    },
+    "109": {
+      "total": 143,
+      "officialPdf": 143,
+      "provisional": 0
+    },
+    "110": {
+      "total": 136,
+      "officialPdf": 136,
+      "provisional": 0
+    },
+    "111": {
+      "total": 132,
+      "officialPdf": 132,
+      "provisional": 0
+    },
+    "112": {
+      "total": 127,
+      "officialPdf": 127,
+      "provisional": 0
+    },
+    "113": {
+      "total": 127,
+      "officialPdf": 127,
+      "provisional": 0
+    },
+    "114": {
+      "total": 125,
+      "officialPdf": 125,
+      "provisional": 0
+    },
+    "115": {
+      "total": 126,
+      "officialPdf": 126,
+      "provisional": 0
+    }
+  },
+  "targetYearsOfficialComplete": true,
+  "subjects": [
+    {
+      "value": "中等學校課程與教學",
+      "count": 595
+    },
+    {
+      "value": "國語文能力測驗",
+      "count": 709
+    },
+    {
+      "value": "學習者發展與適性輔導",
+      "count": 198
+    },
+    {
+      "value": "教育原理與制度",
+      "count": 616
+    },
+    {
+      "value": "教育原理與制度",
+      "count": 88
+    },
+    {
+      "value": "教育理念與實務",
+      "count": 191
+    },
+    {
+      "value": "課程教學與評量",
+      "count": 196
+    },
+    {
+      "value": "青少年發展與輔導",
+      "count": 595
+    }
+  ],
+  "categories": [
+    {
+      "value": "中等學校",
+      "count": 2603
+    },
+    {
+      "value": "全類科",
+      "count": 152
+    },
+    {
+      "value": "各類別",
+      "count": 36
+    },
+    {
+      "value": "各類科",
+      "count": 299
+    },
+    {
+      "value": "國民小學、中等學校、特殊教育學校（班）",
+      "count": 98
+    }
+  ],
+  "questionTypes": [
+    {
+      "value": "選擇題",
+      "count": 2843
+    },
+    {
+      "value": "非選題",
+      "count": 345
+    }
+  ],
+  "normalizedQuestionTypes": [
+    {
+      "value": "寫作",
+      "count": 5
+    },
+    {
+      "value": "綜合題",
+      "count": 72
+    },
+    {
+      "value": "選擇題",
+      "count": 2835
+    },
+    {
+      "value": "非選題",
+      "count": 276
+    }
+  ],
+  "imageAssetCount": 34,
+  "imageReferenceCount": 47,
+  "addedImagePathFields": [
+    "題型標準化",
+    "題目圖片路徑",
+    "A圖片路徑",
+    "B圖片路徑",
+    "C圖片路徑",
+    "D圖片路徑"
+  ],
+  "knownDataGaps": {
+    "missingYears": [
+      "107"
+    ],
+    "provisionalRows": 1557,
+    "missingChoiceOptions": [],
+    "missingChoiceAnswers": [],
+    "answerConflictsResolvedByOfficial": 22
+  },
+  "answerConflictsResolvedByOfficial": 22,
+  "status": "official-first-partial",
+  "notes": [
+    "官方PDF與官方答案優先，JLS ZIP只用於保留結構化欄位與比對。",
+    "未能由本機官方PDF定位的資料標記為provisional-jls，不視為官方核定題目。",
+    "非選題沒有選擇題標準答案，會保留官方題本來源並由參考答案欄位另行處理。"
+  ]
+}
