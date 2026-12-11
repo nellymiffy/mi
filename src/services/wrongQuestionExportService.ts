@@ -311,6 +311,97 @@ export async function exportWrongQuestionPdf(model: WrongQuestionPdfModel): Prom
   }
 }
 
+export function buildWrongQuestionCsvContent(params: {
+  items: readonly WrongQuestionExportItem[];
+}): string {
+  const headers = [
+    '題目ID',
+    '年度',
+    '科目',
+    '學習主題',
+    '題號',
+    '題幹',
+    'A選項',
+    'B選項',
+    'C選項',
+    'D選項',
+    '正確答案',
+    '答錯次數',
+    '題幹解析',
+    'A選項解析',
+    'B選項解析',
+    'C選項解析',
+    'D選項解析',
+    '解題技巧',
+    '易混淆概念',
+    '題幹圖片',
+    'A圖片',
+    'B圖片',
+    'C圖片',
+    'D圖片',
+    '來源頁碼',
+  ];
+  const rows = sortWrongQuestionExportItems(params.items).map(({ question, wrongCount }) => [
+    question.id,
+    question.year,
+    question.subject,
+    getQuestionLearningTheme(question),
+    question.questionNumber,
+    question.stem,
+    question.optionA,
+    question.optionB,
+    question.optionC,
+    question.optionD,
+    normalizeChoiceAnswer(question.correctAnswer),
+    String(wrongCount),
+    question.stemAnalysis,
+    question.optionAAnalysis,
+    question.optionBAnalysis,
+    question.optionCAnalysis,
+    question.optionDAnalysis,
+    question.solvingTechnique ?? question.solvingTip,
+    question.confusingConcepts ?? question.commonMistake,
+    question.stemImage,
+    question.optionAImage,
+    question.optionBImage,
+    question.optionCImage,
+    question.optionDImage,
+    question.sourcePage,
+  ]);
+
+  return `\uFEFF${[headers, ...rows].map((row) => row.map(escapeCsvCell).join(',')).join('\r\n')}\r\n`;
+}
+
+export function buildWrongQuestionCsvFileName(params: {
+  displayName: string;
+  filters?: WrongQuestionFilters;
+  now?: Date;
+}): string {
+  const now = params.now ?? new Date();
+  const dateInfo = buildWrongQuestionExportDateInfo(params.filters, now);
+  return `${sanitizeFileName(params.displayName.trim() || 'Jimmy')}_錯題本_${dateInfo.fileDateLabel}.csv`;
+}
+
+export async function exportWrongQuestionCsv(params: {
+  displayName: string;
+  items: readonly WrongQuestionExportItem[];
+  filters?: WrongQuestionFilters;
+  now?: Date;
+}): Promise<SaveBlobResult> {
+  const blob = new Blob([buildWrongQuestionCsvContent({ items: params.items })], {
+    type: 'text/csv;charset=utf-8',
+  });
+
+  return saveBlobWithPicker({
+    blob,
+    suggestedName: buildWrongQuestionCsvFileName(params),
+    mimeType: 'text/csv',
+    extensions: ['.csv'],
+    description: 'CSV 檔案',
+    useSavePicker: false,
+  });
+}
+
 export function normalizeChoiceAnswer(answer: string): string {
   const normalized = answer
     .trim()
@@ -1887,6 +1978,10 @@ function formatQuestionNumber(value: string): string {
 
 function fallbackText(value: string | undefined): string {
   return value?.trim() || '未提供';
+}
+
+function escapeCsvCell(value: string | undefined): string {
+  return `"${String(value ?? '').replace(/"/g, '""')}"`;
 }
 
 function normalizePdfLineBreaks(value: string): string {

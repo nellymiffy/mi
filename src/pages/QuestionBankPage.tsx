@@ -23,6 +23,7 @@ import { getDisplayName } from '../services/userSettingsService';
 import { saveBlobWithPicker, type SaveBlobResult } from '../services/fileSaveService';
 import {
   buildWrongQuestionFilterOptions,
+  exportWrongQuestionCsv,
   buildWrongQuestionPdfModel,
   exportWrongQuestionPdf,
   filterWrongChoiceQuestions,
@@ -84,6 +85,7 @@ export default function QuestionBankPage() {
   const [wrongQuestionModalMessage, setWrongQuestionModalMessage] = useState('');
   const [wrongQuestionModalMessageType, setWrongQuestionModalMessageType] = useState<'success' | 'error'>('success');
   const [wrongQuestionExportStatus, setWrongQuestionExportStatus] = useState<ModalActionStatus>('idle');
+  const [wrongQuestionCsvStatus, setWrongQuestionCsvStatus] = useState<ModalActionStatus>('idle');
   const [questionBookModalMessage, setQuestionBookModalMessage] = useState('');
   const [questionBookModalMessageType, setQuestionBookModalMessageType] = useState<'success' | 'error'>('success');
   const [questionBookExportStatus, setQuestionBookExportStatus] = useState<ModalActionStatus>('idle');
@@ -241,6 +243,7 @@ export default function QuestionBankPage() {
     setWrongQuestionModalMessage('');
     setWrongQuestionModalMessageType('success');
     setWrongQuestionExportStatus('idle');
+    setWrongQuestionCsvStatus('idle');
     setWrongQuestionFilters(createInitialWrongQuestionFilters());
     setIsBusy(true);
 
@@ -316,6 +319,42 @@ export default function QuestionBankPage() {
       setWrongQuestionModalMessage(unknownError instanceof Error ? unknownError.message : '匯出錯題本失敗。');
       setWrongQuestionModalMessageType('error');
       setWrongQuestionExportStatus('error');
+    } finally {
+      setIsBusy(false);
+    }
+  }
+
+  async function handleDownloadWrongQuestionCsv() {
+    if (wrongQuestionItems.length === 0) {
+      return;
+    }
+
+    setIsBusy(true);
+    setStatusMessage('');
+    setWrongQuestionModalMessage('');
+    setWrongQuestionModalMessageType('success');
+    setWrongQuestionCsvStatus('processing');
+
+    try {
+      const displayName = await getDisplayName();
+      const result = await exportWrongQuestionCsv({
+        displayName,
+        items: wrongQuestionItems,
+        filters: wrongQuestionFilters,
+      });
+
+      if (result === 'cancelled') {
+        setWrongQuestionCsvStatus('idle');
+        return;
+      }
+
+      setWrongQuestionModalMessage('錯題 CSV 已下載完成，請至瀏覽器下載資料夾查看。');
+      setWrongQuestionModalMessageType('success');
+      setWrongQuestionCsvStatus('success');
+    } catch (unknownError) {
+      setWrongQuestionModalMessage(unknownError instanceof Error ? unknownError.message : '下載錯題 CSV 失敗。');
+      setWrongQuestionModalMessageType('error');
+      setWrongQuestionCsvStatus('error');
     } finally {
       setIsBusy(false);
     }
@@ -719,21 +758,23 @@ export default function QuestionBankPage() {
               </p>
             ) : null}
             <div className="modal-actions">
-              {wrongQuestionExportStatus === 'success' ? null : (
-                <button className="secondary-button" disabled={isBusy} type="button" onClick={closeModal}>取消</button>
-              )}
-              {wrongQuestionExportStatus === 'success' ? (
-                <button className="primary-button" type="button" onClick={closeModal}>完成</button>
-              ) : (
-                <button
-                  className="primary-button"
-                  disabled={isBusy || wrongQuestionItems.length === 0 || Boolean(wrongQuestionDateFilterError)}
-                  type="button"
-                  onClick={() => void handleExportWrongQuestions()}
-                >
-                  {wrongQuestionExportStatus === 'processing' ? '正在產生 PDF...' : '匯出 PDF'}
-                </button>
-              )}
+              <button className="secondary-button" disabled={isBusy} type="button" onClick={closeModal}>關閉</button>
+              <button
+                className="secondary-button"
+                disabled={isBusy || wrongQuestionItems.length === 0 || Boolean(wrongQuestionDateFilterError)}
+                type="button"
+                onClick={() => void handleDownloadWrongQuestionCsv()}
+              >
+                {wrongQuestionCsvStatus === 'processing' ? '正在產生 CSV...' : '下載 CSV'}
+              </button>
+              <button
+                className="primary-button"
+                disabled={isBusy || wrongQuestionItems.length === 0 || Boolean(wrongQuestionDateFilterError)}
+                type="button"
+                onClick={() => void handleExportWrongQuestions()}
+              >
+                {wrongQuestionExportStatus === 'processing' ? '正在產生 PDF...' : '匯出 PDF'}
+              </button>
             </div>
           </div>
         </Modal>

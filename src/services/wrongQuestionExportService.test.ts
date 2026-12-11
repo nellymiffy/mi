@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CHOICE_QUESTION_TYPE, ESSAY_QUESTION_TYPE } from './questionBankFields';
 import {
+  buildWrongQuestionCsvContent,
+  buildWrongQuestionCsvFileName,
   buildChoiceQuestionPdfModel,
   buildWrongQuestionFilterOptions,
   buildWrongQuestionPdfModel,
@@ -24,6 +26,28 @@ describe('wrongQuestionExportService', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  it('builds a UTF-8 CSV with wrong-question details and escaped cells', () => {
+    const question = createQuestion({
+      id: 'q-csv',
+      stem: '題幹含有,逗號\n與換行',
+      optionA: '選項含有"引號"',
+      sourcePage: '12',
+    });
+    const items = [{ question, wrongCount: 3 }];
+    const filters = createFilters({ startDate: '2026-12-11', endDate: '2026-12-11' });
+
+    const content = buildWrongQuestionCsvContent({ items });
+
+    expect(content.startsWith('\uFEFF')).toBe(true);
+    expect(content).toContain('"題目ID","年度","科目","學習主題"');
+    expect(content).toContain('"題幹含有,逗號\n與換行"');
+    expect(content).toContain('"選項含有""引號"""');
+    expect(content).toContain('"3"');
+    expect(buildWrongQuestionCsvFileName({ displayName: '小明', filters, now: new Date(2026, 11, 11) })).toBe(
+      '小明_錯題本_2026-12-11.csv',
+    );
   });
 
   it('filters wrong choice questions by selected fields and excludes essays', () => {
