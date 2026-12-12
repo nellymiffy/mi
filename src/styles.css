@@ -1120,6 +1120,11 @@ p {
   font-weight: 800;
 }
 
+.essay-auto-score {
+  margin: 0;
+  color: #1c6758;
+}
+
 .provider-status {
   color: #52616b;
   font-weight: 800;

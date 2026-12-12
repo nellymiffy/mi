@@ -1072,8 +1072,9 @@ describe('PracticePage controls', () => {
     );
 
     expect(html).toContain('作答回饋參考');
+    expect(html).toContain('評分參考：8 / 10 分');
     expect(html.indexOf('作答回饋參考')).toBeLessThan(html.indexOf('參考答案'));
-    expect(html.match(/參考答案/g)).toHaveLength(1);
+    expect(html.match(/<summary>參考答案<\/summary>/g)).toHaveLength(1);
   });
 
   it('builds essay result state from average smart feedback levels', () => {

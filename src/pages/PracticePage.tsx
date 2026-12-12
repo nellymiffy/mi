@@ -576,6 +576,7 @@ export default function PracticePage() {
     }
 
     await resetCurrentPracticeState();
+    clearFocusedPracticeScope();
     setQuestionCount(getDefaultQuestionCountForType(nextTypeFilter));
     setQuestionCountRequest({ count: getDefaultQuestionCountForType(nextTypeFilter) });
     setQuestionCountMode('preset');
@@ -591,12 +592,14 @@ export default function PracticePage() {
     }
 
     await resetCurrentPracticeState();
+    clearFocusedPracticeScope();
     setQuestionCount(nextQuestionCount);
     setQuestionCountRequest({ count: nextQuestionCount });
   }
 
   async function handleFiltersChange(nextFilters: PracticeFilters) {
     await resetCurrentPracticeState();
+    clearFocusedPracticeScope();
     setQuestionCountRequest({ count: questionCount });
     setFilters(normalizePracticeFiltersForOptions(nextFilters, allQuestions));
   }
@@ -604,6 +607,7 @@ export default function PracticePage() {
   async function handleApplySearch() {
     const normalizedSearchQuery = normalizePracticeSearchQuery(searchInput);
     await resetCurrentPracticeState();
+    clearFocusedPracticeScope();
     setQuestionCountRequest({ count: questionCount });
     setSearchInput(normalizedSearchQuery);
     setFilters((currentFilters) =>
@@ -613,6 +617,7 @@ export default function PracticePage() {
 
   async function handleClearSearch() {
     await resetCurrentPracticeState();
+    clearFocusedPracticeScope();
     setSearchInput('');
     setQuestionCount(getDefaultQuestionCountForType(typeFilter));
     setQuestionCountRequest({ count: getDefaultQuestionCountForType(typeFilter) });
@@ -632,6 +637,14 @@ export default function PracticePage() {
     setErrorMessage('');
     setEliminationMessage(null);
     await remove(ACTIVE_PRACTICE_SESSION_STORAGE_KEY);
+  }
+
+  function clearFocusedPracticeScope() {
+    if (!requestedLearningTheme && !requestedSubject && !requestedCoreConcept && !requestedQuestionIds?.length) {
+      return;
+    }
+
+    navigate('/practice', { replace: true, state: undefined });
   }
 
   function updateQuestionProgressState(answer: PracticeAnswer, clearWrongCount = false) {
@@ -1320,6 +1333,11 @@ export function EssayPracticeCard({
 
       {feedback ? (
         <SmartFeedbackPanel result={feedback} />
+      ) : null}
+      {feedback && question.score > 0 ? (
+        <p className="essay-score essay-auto-score">
+          評分參考：{Math.round((question.score * feedback.level) / 5)} / {question.score} 分（{feedback.level} / 5 級）
+        </p>
       ) : null}
       <ReferenceAnswerPanel key={question.id} questionId={question.id} referenceAnswer={question.essayReferenceAnswer} />
       {feedback ? (
